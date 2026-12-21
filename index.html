@@ -481,7 +481,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 </head>
 <body>
 <div class="campaign-bar" id="camp-bar">
-  🎯 Actualizado 20/12/2026 21:11 · 108 disponibles · Toca una talla verde para pedir 🔥
+  🎯 Actualizado 20/12/2026 21:19 · 108 disponibles · Toca una talla verde para pedir 🔥
 </div>
 <header class="hdr">
   <div class="hdr-inner">
@@ -3216,6 +3216,55 @@ applyFilters();
     const k=Object.keys(PD).find(k=>PD[k].id===m[1]);
     if(k!==undefined)openDetail(k);
   })();
+})();
+</script>
+
+<style>
+body.xmas{--g:#ff5252;--gd:#d32f2f;background:#07140d}
+body.xmas.light{background:#fdf6ec}
+body.xmas .hdr{border-bottom:2px solid #ffd54f}
+body.xmas .logo::before{content:'🎅 '}
+.xm-top{background:repeating-linear-gradient(45deg,#b71c1c 0 16px,#a31515 16px 32px);
+  color:#fff;text-align:center;padding:12px;font-weight:900;border-bottom:3px solid #ffd54f}
+.xm-luces{display:flex;justify-content:space-around;padding-top:3px}
+.xm-luces i{width:9px;height:13px;border-radius:50%;animation:xmluz 1.2s infinite alternate}
+@keyframes xmluz{to{opacity:.25}}
+.xm-nieve{position:fixed;top:-20px;z-index:250;color:#fff;pointer-events:none;animation:xmcae linear infinite}
+@keyframes xmcae{to{transform:translate(30px,110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.xm-nieve{display:none}.xm-luces i{animation:none}}
+</style>
+<script>
+(function(){
+  const fin=new Date("2027-01-01T23:00:00-05:00");
+  if(Date.now()>=fin)return;
+  const nuevos=[];
+  function crear(clase,antes){
+    const e=document.createElement('div');e.className=clase;
+    antes?document.body.prepend(e):document.body.appendChild(e);
+    nuevos.push(e);return e;
+  }
+  document.body.classList.add('xmas');
+  const top=crear('xm-top',true);
+  top.textContent='🎄 ¡Feliz Navidad! Encuentra tu regalo 🎁';
+  const luces=crear('xm-luces',true),colores=['#ff1744','#ffd740','#00e676','#40c4ff'];
+  for(let i=0;i<18;i++){
+    const l=document.createElement('i');
+    l.style.background=colores[i%4];l.style.animationDelay=(i%4)*0.3+'s';
+    luces.appendChild(l);
+  }
+  for(let i=0;i<22;i++){
+    const c=crear('xm-nieve');c.textContent='❄';
+    c.style.left=Math.random()*100+'%';
+    c.style.fontSize=(8+Math.random()*10)+'px';
+    c.style.animationDuration=(7+Math.random()*8)+'s';
+    c.style.animationDelay=-Math.random()*10+'s';
+  }
+  const reloj=setInterval(()=>{
+    if(Date.now()<fin)return;
+    nuevos.forEach(e=>e.remove());
+    document.body.classList.remove('xmas');
+    clearInterval(reloj);
+  },1000);
 })();
 </script>
 </body>
